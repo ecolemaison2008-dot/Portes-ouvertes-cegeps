@@ -14,9 +14,15 @@ CONTENU DU DOSSIER
 
 LE CALENDRIER
 - 168 événements, janvier et février 2027, par région et par mois.
-- Cinq onglets : Accueil, Infos, Choix et calendrier,
-  Préparer ma visite, Glossaire.
-- Version ordinateur et version téléphone.
+- Quatre onglets :
+  Accueil (présentation de l'outil et à quoi il sert),
+  Choix et calendrier,
+  Préparer ma visite (fiche à imprimer + conseils avant de partir),
+  Glossaire (définitions + liens utiles pour l'orientation).
+- Version ordinateur et version téléphone (choix sur l'accueil,
+  sinon l'affichage s'adapte tout seul à l'écran).
+- Même identité visuelle que Cap sur Diplôme (en-tête, couleurs,
+  polices, pied de page).
 - Vérifié le 13 décembre 2026 sur les sites officiels.
   Repasse prévue le 6 janvier 2027 pour les dates à confirmer.
 - Site en ligne : https://ecolemaison2008-dot.github.io/Portes-ouvertes-cegeps/
