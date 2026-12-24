@@ -3,28 +3,30 @@ Calendrier des portes ouvertes et journées élève d'un jour des cégeps, hiver
 © École à la Maison — reproduction interdite sans autorisation
 
 CONTENU DU DOSSIER
-- index.html : le calendrier complet en un seul fichier (logo intégré).
-  Double-cliquez dessus pour l'ouvrir dans le navigateur, sans internet
-  pour le contenu (seules les polices viennent d'internet).
-  C'est aussi le fichier à téléverser sur GitHub, dans le dépôt
-  Portes-ouvertes-cegeps : Add file → Upload files → Commit changes.
+- index.html : le site (textes, mise en forme, logo).
+- evenements.js : LA SEULE base des événements. index.html la lit
+  directement : modifier ce fichier modifie le calendrier.
+  Les deux fichiers doivent rester dans le même dossier.
+  Double-cliquez sur index.html pour l'ouvrir sur votre ordinateur.
+  Pour mettre en ligne : téléverser les fichiers dans le dépôt
+  Portes-ouvertes-cegeps (Add file → Upload files → Commit changes).
 - LICENSE.txt : l'avis de droits, à téléverser aussi dans le dépôt.
-- evenements.json : la base des 168 événements (sauvegarde des données,
-  pas besoin de l'ouvrir ni de le téléverser).
 
 LE CALENDRIER
-- 168 événements, janvier et février 2027, par région et par mois.
+- 171 fiches dans la base : 170 événements collégiaux au calendrier
+  et le Collège Stanislas (secondaire seulement), listé à part.
+  Janvier et février 2027.
 - Quatre onglets :
   Accueil (présentation de l'outil et à quoi il sert),
-  Choix et calendrier,
+  Calendrier,
   Préparer ma visite (fiche à imprimer + conseils avant de partir),
   Glossaire (définitions + liens utiles pour l'orientation).
 - Version ordinateur et version téléphone (choix sur l'accueil,
   sinon l'affichage s'adapte tout seul à l'écran).
 - Même identité visuelle que Cap sur Diplôme (en-tête, couleurs,
   polices, pied de page).
-- Vérifié le 13 décembre 2026 sur les sites officiels.
-  Repasse prévue le 6 janvier 2027 pour les dates à confirmer.
+- Chaque fiche porte sa date de dernière vérification (12, 13 ou
+  22 décembre 2026). Nouvelle vérification à prévoir fin janvier 2027.
 - Site en ligne : https://ecolemaison2008-dot.github.io/Portes-ouvertes-cegeps/
 
 Contact : ecole.maison.2008@gmail.com
