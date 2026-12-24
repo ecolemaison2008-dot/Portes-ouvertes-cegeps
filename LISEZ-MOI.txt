@@ -1,5 +1,6 @@
 Cap sur Diplôme — Outil 2 · Visiter
-Calendrier des portes ouvertes et journées élève d'un jour des cégeps, hiver 2027
+Calendrier des portes ouvertes et journées élève d'un jour
+des cégeps et de la formation professionnelle (DEP), hiver 2027
 © École à la Maison — reproduction interdite sans autorisation
 
 CONTENU DU DOSSIER
@@ -13,9 +14,21 @@ CONTENU DU DOSSIER
 - LICENSE.txt : l'avis de droits, à téléverser aussi dans le dépôt.
 
 LE CALENDRIER
-- 171 fiches dans la base : 170 événements collégiaux au calendrier
-  et le Collège Stanislas (secondaire seulement), listé à part.
-  Janvier et février 2027.
+- 171 fiches dans evenements.js :
+    170 au calendrier, soit 164 au collégial et 6 en formation
+    professionnelle (DEP, centres de formation professionnelle) ;
+    1 à part : Collège Stanislas (secondaire seulement).
+- Par type, au calendrier : 79 portes ouvertes, 83 élève d'un jour,
+  8 soirées d'information.
+- Par date, au calendrier : 85 à date précise (janvier ou février),
+  7 activités sur une période, 78 sans date publiée.
+- En plus : 7 établissements sans fiche datée, listés à part
+  (5 « Sans événement publié », 2 « Établissements particuliers »).
+- Les activités sur une période apparaissent sous « Activités offertes
+  sur une période » dans chaque mois touché (une va jusqu'au 30 avril).
+- Deux horaires différents sur le site officiel : écrire
+  « Horaire à confirmer auprès de l'établissement » dans heures et
+  mettre les deux horaires dans notes.
 - Quatre onglets :
   Accueil (présentation de l'outil et à quoi il sert),
   Calendrier,
@@ -25,8 +38,8 @@ LE CALENDRIER
   sinon l'affichage s'adapte tout seul à l'écran).
 - Même identité visuelle que Cap sur Diplôme (en-tête, couleurs,
   polices, pied de page).
-- Chaque fiche porte sa date de dernière vérification (12, 13 ou
-  22 décembre 2026). Nouvelle vérification à prévoir fin janvier 2027.
+- Chaque fiche porte sa date de dernière vérification (22 ou
+  24 décembre 2026). Nouvelle vérification à prévoir fin janvier 2027.
 - Site en ligne : https://ecolemaison2008-dot.github.io/Portes-ouvertes-cegeps/
 
 Contact : ecole.maison.2008@gmail.com

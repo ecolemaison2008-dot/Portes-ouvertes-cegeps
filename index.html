@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0b1f4d">
 <link rel="icon" href="data:,">
 <script>(function(){document.documentElement.className=window.innerWidth<=760?"view-tel":"view-pc";})();</script>
-<title>Portes ouvertes et élève d'un jour des cégeps — Calendrier hiver 2027</title>
-<meta name="description" content="Calendrier mensuel, par région, des portes ouvertes et journées élève d'un jour des cégeps du Québec en janvier et février 2027 : cliquez le nom d'un établissement dans le calendrier pour voir les heures, l'inscription et le lien officiel.">
+<title>Portes ouvertes et élève d'un jour — cégeps et DEP, hiver 2027</title>
+<meta name="description" content="Calendrier mensuel, par région, des portes ouvertes et journées élève d'un jour des cégeps et de la formation professionnelle (DEP) du Québec en janvier et février 2027 : cliquez le nom d'un établissement dans le calendrier pour voir les heures, l'inscription et le lien officiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -651,13 +651,13 @@ html.view-tel p,html.view-tel li,html.view-tel dd{text-align:left;hyphens:none}
   </div>
 </header>
 <main class="wrap shell">
-  <h1 class="sr-only">Portes ouvertes et journées « élève d'un jour » des cégeps — hiver 2027</h1>
+  <h1 class="sr-only">Portes ouvertes et journées « élève d'un jour » des cégeps et de la formation professionnelle — hiver 2027</h1>
 
   <!-- ===================== ACCUEIL ===================== -->
   <section class="page" id="page-accueil" aria-label="Accueil">
     <div class="hero">
       <div class="hero-text">
-        <p class="eyebrow">Cégeps du Québec · Hiver 2027</p>
+        <p class="eyebrow">Cégeps et formation professionnelle · Hiver 2027</p>
         <h2 class="hero-title">Découvrez les cégeps,<br><em>préparez vos visites.</em></h2>
         <p class="hero-lead">Retrouvez les portes ouvertes, journées « élève d'un jour » et soirées d'information repérées <span id="leadPeriod">pour janvier et février 2027</span>, réunies dans un calendrier par région et par mois. De nouvelles activités seront ajoutées au fur et à mesure de leur publication par les établissements.</p>
         <p class="maj" id="majInfo"></p>
@@ -671,6 +671,7 @@ html.view-tel p,html.view-tel li,html.view-tel dd{text-align:left;hyphens:none}
           <div class="stat-card"><span class="stat-num" id="stEDJ">–</span><span class="stat-lab"><i class="dot edj" aria-hidden="true"></i>élève d'un jour</span></div>
           <div class="stat-card"><span class="stat-num" id="stSOIR">–</span><span class="stat-lab"><i class="dot soir" aria-hidden="true"></i>soirées d'info</span></div>
         </div>
+        <p class="maj" id="stDep"></p>
       </div>
       <aside class="next" aria-labelledby="nextTitre">
         <p class="eyebrow">À venir</p>
@@ -754,6 +755,7 @@ html.view-tel p,html.view-tel li,html.view-tel dd{text-align:left;hyphens:none}
         <div class="result" id="resultLine" aria-live="polite"></div>
       </div>
       <div class="kpis" id="calStats" aria-label="Événements correspondant à votre région et à votre recherche (janvier, février et sans date)"></div>
+      <p class="help" id="depNote"></p>
       <p class="help">Les dates à confirmer sont mises à jour au fur et à mesure. Vérifiez toujours auprès de l'établissement avant de vous déplacer.</p>
       <p class="search-note" id="searchNote" hidden></p>
 
@@ -782,7 +784,7 @@ html.view-tel p,html.view-tel li,html.view-tel dd{text-align:left;hyphens:none}
         </div>
       </details>
       <details class="acc" id="particuliers">
-        <summary><span class="ico green" aria-hidden="true">i</span><span class="txt"><h2>Établissements particuliers</h2><span>Secondaire, DEP, cas à part</span></span><span class="cnt" id="nSpec"></span><span class="chev" aria-hidden="true">›</span></summary>
+        <summary><span class="ico green" aria-hidden="true">i</span><span class="txt"><h2>Établissements particuliers</h2><span>Secondaire et cas à part</span></span><span class="cnt" id="nSpec"></span><span class="chev" aria-hidden="true">›</span></summary>
         <div class="acc-body">
           <p class="intro">Ils sont listés ici, à part du calendrier collégial, pour que vous ne les cherchiez pas en vain dans les cases du calendrier. Établissements sans DEC québécois ou plateforme à distance : ils ne font pas partie du calendrier collégial.</p>
           <div id="special" class="row-grid"></div>
@@ -1096,6 +1098,7 @@ function plural(n,sing,plur){return n+" "+(n>1?plur:sing);}
 function regionIdx(r){var i=REGIONS.indexOf(r);return i<0?99:i;}
 function isSpecial(e){return e.etab.indexOf("Stanislas")>=0;}
 function isRange(e){return !!(e.debut&&e.fin&&e.fin!==e.debut&&!isSpecial(e));}
+function inMonth(e,m){var k="2027-"+(m<10?"0":"")+m;return e.debut.slice(0,7)<=k&&e.fin.slice(0,7)>=k;}
 function isSingle(e){return !!(e.debut&&!e.fin&&!isSpecial(e));}
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," ");}
 function matchesQ(e){if(!state.q)return true;var t=norm([e.etab,e.ville,e.campus].join(" "));return norm(state.q).split(/\s+/).filter(Boolean).every(function(w){return t.indexOf(w)>=0;});}
@@ -1191,15 +1194,17 @@ function moreHTML(e){
   if(e.pourQui)h+="<p><strong>Pour qui :</strong> "+esc(e.pourQui)+"</p>";
   if(e.mode)h+="<p><strong>Formule :</strong> "+esc(e.mode)+"</p>";
   if(e.notes)h+="<p><strong>Notes :</strong> "+esc(e.notes)+"</p>";
-  if(isAConfirmer(e))h+="<p><strong>Date à confirmer :</strong> "+
+  if(isAConfirmer(e))h+="<p><strong>"+(isSpecial(e)?"À confirmer":"Date à confirmer")+" :</strong> "+
     esc(e.raison||"à revérifier sur le site officiel avant de vous déplacer.")+"</p>";
   return h+"</div>";
 }
 /* Statuts : la date et l'inscription sont deux choses distinctes. */
 function dateVerifiee(e){return !!e.debut&&!isAConfirmer(e);}
+function horaireAConf(e){return String(e.heures||"").indexOf("Horaire à confirmer")===0;}
 function statusHTML(e){
   if(e.annule)return '<span class="badge annule">Événement annulé</span>';
   var h=dateVerifiee(e)?'<span class="badge ok">✓ Date vérifiée</span>':'<span class="badge conf">? Date à confirmer</span>';
+  if(horaireAConf(e))h+='<span class="badge conf">? Horaire à confirmer</span>';
   if(e.inscription==="a-confirmer")
     h+='<span class="badge insc">'+(e.modalites==="non-publiees"?"Modalités non publiées":"Inscription à confirmer")+"</span>";
   return h;
@@ -1215,7 +1220,7 @@ function evtHTML(e,opt){
   var h='<article class="evt '+typeCls(e)+(opt.hl?" hl":"")+'" data-id="'+e._i+'">';
   h+="<h4>"+esc(e.etab)+"</h4>";
   h+='<div class="evt-top">'+statusHTML(e);
-  if(e.nom&&e.nom.indexOf("(DEP)")>=0)h+='<span class="badge dep">Formation professionnelle (DEP)</span>';
+  if(isDEP(e))h+='<span class="badge dep">Formation professionnelle (DEP)</span>';
   h+="</div>";
   h+='<dl class="facts">';
   h+="<dt>Date</dt><dd>"+esc(dateTxt(e))+"</dd>";
@@ -1253,16 +1258,15 @@ function dayEvents(iso){
   return DATA.evenements.filter(function(e){return isSingle(e)&&e.debut===iso&&matches(e);});
 }
 /* Une ligne d'événement dans une case : pastille à lettre + nom cliquable. */
-/* ---- Plages « élève d'un jour » de février ---- */
+/* ---- Activités offertes sur une période (chaque mois touché) ---- */
 function renderRanges(){
-  var host=document.getElementById("plages");
-  if(state.month!==2){host.innerHTML="";return;}
-  var ranges=DATA.evenements.filter(function(e){return isRange(e)&&matches(e);});
-  var h='<div class="block-head"><h2>Élève d\'un jour en février, sur inscription</h2>'+
-    '<p class="sub">Ces activités durent plusieurs jours : on choisit sa journée en s\'inscrivant, '+
-    "donc elles ne sont pas répétées dans chaque case du calendrier.</p></div>";
+  var host=document.getElementById("plages"), mois=MOIS[state.month-1];
+  var ranges=DATA.evenements.filter(function(e){return isRange(e)&&inMonth(e,state.month)&&matches(e);});
+  var h='<div class="block-head"><h2>Activités offertes sur une période</h2>'+
+    '<p class="sub">Ces activités s\'étendent sur plusieurs jours qui touchent le mois de '+mois+' : la période complète est indiquée '+
+    "sur chaque fiche. Elles ne sont pas répétées dans les cases du calendrier.</p></div>";
   if(!ranges.length){
-    h+='<div class="empty">Aucune plage « élève d\'un jour » en février'+
+    h+='<div class="empty">Aucune activité sur une période en '+mois+
        (state.region?" pour "+esc(state.region):"")+".</div>";
   }else if(state.region){
     h+='<div class="list-card"><h3>'+esc(state.region)+"</h3>";
@@ -1332,9 +1336,10 @@ function renderMore(){
   var stanislas=DATA.evenements.filter(isSpecial)[0];
   if(stanislas)items.push({etab:stanislas.etab,region:stanislas.region,
     texte:"Secondaire seulement, sans DEC. Portes ouvertes pour l'entrée au secondaire le "+
-      fmtLong(stanislas.debut)+(stanislas.heures?", "+stanislas.heures:"")+
+      fmtLong(stanislas.debut)+(stanislas.heures&&!horaireAConf(stanislas)?", "+stanislas.heures:"")+
+      (horaireAConf(stanislas)?". "+stanislas.heures:"")+
       ". Inscription obligatoire, places limitées. "+verifTxt(stanislas)+".",
-    lien:stanislas.lien});
+    lien:stanislas.lien,fiche:stanislas});
   DATA.sansEvenement.filter(function(e){return e.special;}).forEach(function(e){
     items.push({etab:e.etab,region:e.region,texte:e.label+" — "+e.texte,lien:e.lien});
   });
@@ -1346,11 +1351,15 @@ function renderMore(){
     h2+="<p>"+esc(e.region)+" · "+esc(e.texte)+"</p>";
     if(e.lien)h2+='<a class="btn btn-officiel" href="'+esc(e.lien)+
       '" target="_blank" rel="noopener">Site officiel</a>';
+    if(e.fiche)h2+=' <button type="button" class="btn btn-details" data-more="'+e.fiche._i+'" data-label="▾ Voir les détails" data-hide="▴ Masquer les détails" aria-expanded="false" aria-controls="more-'+e.fiche._i+'">▾ Voir les détails</button>'+moreHTML(e.fiche);
     h2+="</div>";
   });
   document.getElementById("special").innerHTML=h2;
 }
 
+function isDEP(e){return !!(e.nom&&e.nom.indexOf("(DEP)")>=0);}
+function depTxt(list){var n=list.filter(isDEP).length;
+  return n?"Dont "+(list.length-n)+" au collégial et "+n+" en formation professionnelle (DEP, centres de formation professionnelle).":"";}
 function collegial(){return DATA.evenements.filter(function(e){return !isSpecial(e);});}
 /* Période affichée et mise à jour générale : calculées à partir des données. */
 function renderAccueilInfos(){
@@ -1378,7 +1387,7 @@ function countTypes(list){
 function renderHomeStats(){
   var c=countTypes(collegial());renderAccueilInfos();
   var set=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
-  set("stTotal",c.total);set("stPO",c["Portes ouvertes"]);
+  set("stTotal",c.total);set("stDep",depTxt(collegial()));set("stPO",c["Portes ouvertes"]);
   set("stEDJ",c["Élève d'un jour"]);set("stSOIR",c["Soirée d'information"]);
 }
 /* Les quatre indicateurs suivent la région et la recherche choisies. */
@@ -1393,6 +1402,7 @@ function renderStats(){
     card("po","P",c["Portes ouvertes"],"portes ouvertes")+
     card("edj","É",c["Élève d'un jour"],"élève d'un jour")+
     card("soir","S",c["Soirée d'information"],"soirées d'information");
+  document.getElementById("depNote").textContent=depTxt(list);
   var note=document.getElementById("searchNote");
   if(state.q&&!c.total){note.hidden=false;note.textContent="Recherche « "+state.q+" » : aucun événement trouvé. Vérifiez l'orthographe ou les listes plus bas.";}
   else{note.hidden=true;note.textContent="";}
@@ -1401,13 +1411,13 @@ function renderStats(){
 function renderResult(){
   var n=monthEvents(state.month).length;
   var und=DATA.evenements.filter(function(e){return !e.debut&&!isSpecial(e)&&matches(e);}).length;
-  var rng=state.month===2?DATA.evenements.filter(function(e){return isRange(e)&&matches(e);}).length:0;
+  var rng=DATA.evenements.filter(function(e){return isRange(e)&&inMonth(e,state.month)&&matches(e);}).length;
   var h='<span class="rn">'+n+'</span><span class="rt">'+(n>1?"événements datés":"événement daté")+" en "+MOIS[state.month-1]+" pour</span>";
   h+=state.region?'<button type="button" class="tag" data-clear="region" aria-label="Retirer la région '+esc(state.region)+'">'+esc(state.region)+" <b>✕</b></button>"
     :'<span class="tag">Toutes les régions</span>';
   h+='<span class="tag light">'+esc(cap(MOIS[state.month-1]))+" 2027</span>";
   if(state.q)h+='<button type="button" class="tag" data-clear="q" aria-label="Retirer la recherche">« '+esc(state.q)+" » <b>✕</b></button>";
-  if(rng)h+='<button type="button" class="more-info" data-jump="plages">+ '+rng+" sur plusieurs jours (voir plus bas)</button>";
+  if(rng)h+='<button type="button" class="more-info" data-jump="plages">+ '+rng+" sur une période (voir plus bas)</button>";
   if(und)h+='<button type="button" class="more-info" data-jump="sans-date">+ '+und+" sans date publiée (voir plus bas)</button>";
   document.getElementById("resultLine").innerHTML=h;
 }
@@ -1423,8 +1433,8 @@ function monthEvents(month){
 /* Nom affiché dans une case ou une carte : sans mention d'affiliation, avec le campus utile. */
 function chipName(e){return shortName(e);}
 function chipSub(e){
-  if(!state.region)return e.region;
-  return lieu(e)||e.ville||e.type;
+  var s=!state.region?e.region:lieu(e)||e.ville||e.type;
+  return isDEP(e)?"DEP · "+s:s;
 }
 function chipLabel(e){
   return e.type+" — "+e.etab+(state.region?"":", "+e.region)+", le "+fmtLong(e.debut)+
@@ -1776,7 +1786,7 @@ function buildPrintFiche(){
   var h='<div class="fp-head"><div><p class="fp-kicker">Cap sur Diplôme — Fiche de préparation à la visite</p>'+
     "<h2>"+esc(etab)+"</h2>"+
     (meta?'<p class="fp-meta">'+esc(meta)+"</p>":"")+"</div>"+
-    '<p class="fp-date">Portes ouvertes des cégeps<br>Hiver 2027</p></div>'+
+    '<p class="fp-date">Portes ouvertes<br>Hiver 2027</p></div>'+
     '<p class="fp-dom"><strong>Jeune instruit à domicile :</strong> vérifier si l\'inscription individuelle à l\'activité est possible et, auprès du service d\'admission du collège, les documents scolaires acceptés, les conditions d\'équivalence et les préalables.</p>';
   var num=0;
   document.querySelectorAll(".fiche-q").forEach(function(q){
