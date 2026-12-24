@@ -173,36 +173,54 @@ section.block{margin-top:34px;scroll-margin-top:16px}
 .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 
 /* =====================================================================
-   CALENDRIER
+   CALENDRIER — recherche, indicateurs, vue du mois, cartes
    ===================================================================== */
-.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
-.select-box{border-radius:14px;background:#fff;border:1px solid var(--line);padding:7px 10px 7px 12px;box-shadow:var(--card-shadow);
-  display:flex;align-items:center;gap:10px;min-width:0}
-.select-box label{font-size:.78rem;color:var(--navy);font-weight:800;white-space:nowrap}
-.select-box select,.select-box input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.92rem;font-weight:700;
-  color:var(--ink);background-color:var(--soft);min-width:0;min-height:40px}
-.select-box select{min-width:220px;cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:34px;
+.search{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--card-shadow);overflow:hidden}
+.search-row{display:grid;grid-template-columns:1.1fr 1fr 1.2fr auto}
+.f{padding:12px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.f:last-child{border-right:0;justify-content:flex-end}
+.f .flab{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;align-items:center;gap:6px}
+.f .flab i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:inline-grid;place-items:center}
+.f select,.f input{width:100%;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background-color:var(--soft);
+  padding:8px 14px;font-size:.95rem;font-weight:700;color:var(--ink)}
+.f select{cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:34px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b1f4d' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 12px center}
-.select-box input{width:200px;font-weight:600}
-.select-box input::placeholder{color:#8a94a6;font-weight:500}
-.select-box select:focus,.select-box input:focus{outline:3px solid rgba(212,160,23,.4);border-color:var(--gold);background-color:#fff}
-.month-seg{display:inline-flex;background:#fff;border:1px solid var(--line);box-shadow:var(--card-shadow);border-radius:14px;padding:4px;gap:4px}
-.month-seg button{border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.92rem;color:var(--navy);background:none;cursor:pointer;white-space:nowrap;min-height:40px}
+.f input{font-weight:600}
+.f select:focus,.f input:focus{outline:3px solid rgba(212,160,23,.4);border-color:var(--gold);background-color:#fff}
+.month-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:3px}
+.month-seg button{border:0;border-radius:9px;min-height:36px;font-weight:800;font-size:.9rem;color:var(--navy);background:none;cursor:pointer;white-space:nowrap}
 .month-seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .month-seg small{font-weight:700;opacity:.7;margin-left:4px;font-size:.78rem}
-.legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin:0 0 0 auto;padding:0;list-style:none;font-size:.8rem;font-weight:700;color:var(--muted)}
-.legend li{display:inline-flex;align-items:center;gap:6px}
-.cal-info{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:12px 0 0;font-size:.84rem;color:var(--muted)}
-.cal-info .stats{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
-.cal-info .stat{display:inline-flex;align-items:center;gap:6px}
-.cal-info .stat strong{color:var(--navy)}
-.cal-info .help{margin:0}
+.reset{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:800;font-size:.85rem;padding:0 14px;cursor:pointer;white-space:nowrap}
+.reset:hover{background:var(--soft);border-color:var(--navy)}
+.result{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:linear-gradient(135deg,#f6f9fe,#eef4fc);border-top:1px solid var(--line);padding:10px 16px}
+.result .rn{font-family:Cairo,Inter,sans-serif;font-size:1.4rem;font-weight:800;color:var(--navy);line-height:1}
+.result .rt{font-weight:700;color:var(--navy);font-size:.9rem}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border:1.5px solid var(--navy);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700}
+button.tag{cursor:pointer;padding-right:5px;min-height:30px}
+.tag b{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-grid;place-items:center;font-size:.68rem}
+.tag.light{background:#fff;color:var(--navy)}
+.result .more-info{margin-left:auto;font-size:.8rem;color:var(--muted);border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--card-shadow);padding:10px 12px;display:grid;
+  grid-template-columns:36px minmax(0,1fr);gap:2px 10px;align-items:center}
+.kpi .ic{grid-row:span 2;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-family:Cairo,Inter,sans-serif}
+.kpi b{font-family:Cairo,Inter,sans-serif;font-size:1.4rem;line-height:1;color:var(--navy)}
+.kpi .kl{font-size:.75rem;font-weight:700;color:var(--muted);line-height:1.25}
+.kpi .bar{grid-column:1/-1;height:5px;border-radius:9px;background:#eef1f6;overflow:hidden;margin-top:6px}
+.kpi .bar i{display:block;height:100%}
+.kpi.all .ic,.kpi.all .bar i{background:linear-gradient(90deg,var(--green),var(--gold))}
+.kpi.po .ic,.kpi.po .bar i{background:var(--po)}
+.kpi.edj .ic,.kpi.edj .bar i{background:var(--edj)}
+.kpi.soir .ic,.kpi.soir .bar i{background:var(--soir)}
+.kpi.soir .ic{color:var(--gold-ink)}
+.help{margin:8px 0 0;font-size:.84rem;color:var(--muted)}
 .search-note{margin:10px 0 0;font-size:.9rem;font-weight:700;color:var(--amber-ink);background:var(--amber-bg);
   border:1px solid var(--amber-line);border-radius:10px;padding:7px 12px}
 .search-note[hidden]{display:none}
 
-.cal-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;margin-top:16px;align-items:start}
+.cal-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;margin-top:16px;align-items:start}
 .month{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--card-shadow);overflow:hidden;min-width:0}
 .month-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .month-top h2{font-size:1.3rem;font-weight:800;text-transform:capitalize}
@@ -214,90 +232,91 @@ section.block{margin-top:34px;scroll-margin-top:16px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .dow{padding:8px 10px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
   background:var(--soft);border-bottom:1px solid var(--line)}
-.cell{min-height:100px;padding:6px;border-right:1px solid #eef1f6;border-bottom:1px solid #eef1f6;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cell{min-height:110px;padding:6px;border-right:1px solid #eef1f6;border-bottom:1px solid #eef1f6;display:flex;flex-direction:column;gap:4px;min-width:0}
 .cell:nth-child(7n){border-right:0}
 .cell.out{background:#fafbfd}
-.cell .n{font-size:.8rem;font-weight:800;color:var(--navy);padding:2px 4px}
+.cell .n{font-size:.8rem;font-weight:800;color:var(--navy);padding:2px 4px;display:flex;justify-content:space-between;align-items:center}
+button.n{border:0;background:none;width:100%;cursor:pointer;font-family:inherit}
+.cell .n em{font-style:normal;font-size:.66rem;background:var(--navy);color:#fff;border-radius:999px;padding:1px 7px}
 .cell.we .n,.cell.noev .n{color:#98a2b3}
-.cell.sel-day{background:#fffaf0}
+.cell.sel-day{background:#fffaf0;box-shadow:inset 0 0 0 2px var(--gold)}
 .chip{display:block;width:100%;text-align:left;border:0;cursor:pointer;border-radius:8px;padding:4px 6px 4px 8px;min-width:0;
-  background:var(--po-soft);border-left:3px solid var(--po);font-size:.74rem;line-height:1.25;color:var(--navy);font-weight:700;overflow-wrap:anywhere}
-.chip small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  background:var(--po-soft);border-left:3px solid var(--po);font-size:.72rem;line-height:1.25;color:var(--navy);font-weight:700;overflow-wrap:anywhere}
+.chip small{display:block;font-weight:600;color:var(--muted);font-size:.66rem}
 .chip.edj{border-left-color:var(--edj);background:var(--edj-soft)}
 .chip.soir{border-left-color:var(--soir);background:var(--soir-soft)}
 .chip.conf{outline:1.5px dashed #d9a441;outline-offset:-1.5px}
 .chip:hover{filter:brightness(.97)}
 .chip.sel{background:var(--navy);color:#fff;outline:0}
 .chip.sel small{color:rgba(255,255,255,.75)}
-.more-btn{font-size:.72rem;font-weight:800;color:var(--green);padding:2px 6px;border:0;background:none;text-align:left;cursor:pointer}
-.more-btn:hover{text-decoration:underline}
+.more-btn{font-size:.72rem;font-weight:800;color:#fff;background:var(--green);border:0;border-radius:8px;padding:5px 6px;cursor:pointer}
+.more-btn:hover{filter:brightness(1.1)}
 .cal-empty{background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-ink);border-radius:12px;
   padding:12px 16px;margin:12px;font-weight:700}
 
-/* ---------------- Fiche de l'événement choisi ---------------- */
-.detail{position:sticky;top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--card-shadow);overflow:hidden;min-width:0}
+/* ---------------- Panneau du jour choisi ---------------- */
+.detail{position:sticky;top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--card-shadow);
+  overflow:hidden;min-width:0;max-height:calc(100vh - 28px);display:flex;flex-direction:column}
 .detail-prompt{padding:22px 20px;display:flex;flex-direction:column;gap:8px}
 .detail-prompt h3{font-size:1.1rem;font-weight:800}
 .detail-prompt p{margin:0;color:var(--muted);font-size:.92rem}
 .detail-prompt::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(212,160,23,.2);margin-bottom:6px}
-.detail-band{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:16px 18px}
-.detail-band .when{font-size:.78rem;font-weight:700;opacity:.85}
-.detail-band h3{color:#fff;font-size:1.25rem;line-height:1.2;margin-top:4px;overflow-wrap:break-word}
-.detail-band .where{font-size:.84rem;opacity:.88;margin-top:4px}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.badge{border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:800;line-height:1.3}
-.badge.type{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
-.badge.ok{background:#dcfce7;color:#166534}
-.badge.conf{background:var(--amber-bg);color:var(--amber-ink)}
-.badge.dep{background:var(--green);color:#fff}
-.detail-body{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0;font-size:.88rem}
-.facts dt{font-weight:800;color:var(--navy);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
-.facts dd{margin:0;color:var(--ink);line-height:1.45;min-width:0;overflow-wrap:break-word}
-.note{font-size:.82rem;line-height:1.45;border-radius:12px;padding:9px 11px;margin:0}
-.note.home{background:var(--green-soft);border:1px solid var(--green-line);color:#14532d}
-.note.conf{background:var(--amber-bg);color:var(--amber-ink)}
-.detail .actions{display:flex;flex-direction:column;gap:8px}
-.detail .actions .btn{width:100%}
-.more-box{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.88rem}
-.more-box p{margin:6px 0}
-.also h4{font-family:Inter,sans-serif;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800;margin:4px 0 8px}
-.also .chip{margin-bottom:6px;font-size:.8rem;padding:6px 8px 6px 10px}
-.also .chip small{font-size:.72rem}
+.detail-band{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;flex:none}
+.detail-band .date-tile{width:50px;flex:none;background:#fff;color:var(--navy)}
+.detail-band h3{color:#fff;font-size:1.1rem}
+.detail-band p{margin:2px 0 0;font-size:.8rem;opacity:.85}
+.day-body{padding:12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;position:relative;min-height:0}
+.day-body .evt{margin-top:0;flex:none}
 
-/* ---------------- Les trois accès sous le calendrier ---------------- */
-.sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.sec{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--card-shadow);padding:14px 16px;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;cursor:pointer;color:inherit;min-width:0}
-.sec:hover{border-color:rgba(11,107,67,.45)}
-.sec b{display:block;font-family:Cairo,Inter,sans-serif;color:var(--navy);font-size:1rem}
-.sec span{display:block;font-size:.8rem;color:var(--muted)}
-.sec .n{font-family:Cairo,Inter,sans-serif;font-size:1.45rem;font-weight:800;color:var(--navy);flex:none}
-
-/* ---------------- Cartes d'événement des listes ---------------- */
-.evt{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);
-  border-left:4px solid var(--line);padding:14px 16px 16px;margin-top:12px;min-width:0}
-.evt.t-po{border-left-color:var(--po)}
+/* ---------------- Cartes d'événement ---------------- */
+.evt{position:relative;background:#fff;border:1px solid var(--line);border-left:5px solid var(--po);border-radius:var(--r-card);
+  padding:12px 14px;margin-top:12px;min-width:0;box-shadow:var(--card-shadow)}
 .evt.t-edj{border-left-color:var(--edj)}
 .evt.t-soir{border-left-color:var(--soir)}
-.evt-type{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.8rem;letter-spacing:.03em;
-  text-transform:uppercase;margin:0 0 6px;padding:3px 12px 3px 4px;border-radius:999px;background:var(--soft);color:var(--navy)}
-.evt.t-po .evt-type{background:var(--po-soft);color:var(--navy)}
+.evt.hl{box-shadow:0 0 0 2px var(--navy),var(--card-shadow)}
+.evt-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.evt-type{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  padding:3px 10px 3px 3px;border-radius:999px;background:var(--po-soft);color:var(--navy)}
+.evt-type .pastille{width:18px;height:18px;font-size:.62rem}
 .evt.t-edj .evt-type{background:var(--edj-soft);color:var(--edj)}
 .evt.t-soir .evt-type{background:var(--soir-soft);color:#7a5a00}
-.evt h4{font-size:1.2rem;font-weight:800;line-height:1.2;overflow-wrap:break-word;margin:0 0 6px}
-.evt .line{margin:3px 0 0;font-size:.97rem}
-.evt .line .lab{font-weight:800;color:var(--navy)}
-.evt .small{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
-.dep-tag{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:.82rem;border-radius:999px;padding:3px 12px;margin:0 0 6px}
-.conf-note{display:inline-flex;align-items:center;gap:8px;background:var(--amber-bg);border:1.5px dashed var(--gold);
-  color:var(--amber-ink);font-weight:800;border-radius:999px;padding:5px 14px 5px 8px;margin:10px 0 0;font-size:.88rem}
+.badge{border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:800;line-height:1.3;background:#eef2f8;color:var(--navy)}
+.badge.conf{background:var(--amber-bg);color:var(--amber-ink)}
+.badge.dep{background:var(--green);color:#fff}
+.evt h4{font-size:1.05rem;font-weight:800;line-height:1.25;overflow-wrap:break-word}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:7px 0 0;font-size:.84rem}
+.facts dt{color:var(--muted);font-weight:700}
+.facts dd{margin:0;font-weight:600;line-height:1.4;overflow-wrap:break-word}
 .domicile-note{background:var(--green-soft);border:1px solid var(--green-line);color:#14532d;border-radius:10px;
-  padding:8px 12px;margin:10px 0 0;font-size:.92rem;font-weight:600}
-.evt .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.evt .more-box{margin-top:12px}
+  padding:6px 10px;margin:8px 0 0;font-size:.8rem;font-weight:600;line-height:1.4}
+.evt .actions{display:grid;grid-template-columns:auto auto;justify-content:start;gap:8px;margin-top:10px}
+.evt .actions .btn{min-height:40px;padding:8px 14px;font-size:.84rem;border-radius:12px}
+.btn-preparer{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-preparer:hover{background:#09593a}
+.btn-details{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-details:hover{background:var(--soft)}
+.evt-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.evt-links a{font-size:.85rem;font-weight:800;color:var(--green);text-underline-offset:3px;padding:4px 0}
+.more-box{background:var(--soft);border-radius:12px;padding:9px 12px;margin-top:10px;font-size:.82rem;line-height:1.5;color:#344054;overflow-wrap:break-word}
+.more-box p{margin:3px 0}
+.listes .evt{box-shadow:none}
 
-/* Listes sous le calendrier */
+/* Listes sous le calendrier : trois panneaux repliables */
+details.acc{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--card-shadow);margin-top:10px;scroll-margin-top:16px}
+details.acc:first-of-type{margin-top:22px}
+details.acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:13px 16px;min-height:62px}
+details.acc>summary::-webkit-details-marker{display:none}
+.acc .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--navy);flex:none}
+.acc .ico.gold{background:var(--gold);color:var(--gold-ink)}
+.acc .ico.green{background:var(--green)}
+.acc h2{font-size:1rem;font-weight:800}
+.acc .txt{min-width:0}
+.acc .txt span{display:block;font-size:.8rem;color:var(--muted)}
+.acc .cnt{margin-left:auto;background:#eef2f8;color:var(--navy);font-weight:800;border-radius:999px;padding:2px 11px;font-size:.82rem}
+.acc .chev{color:var(--green);font-weight:900;font-size:1.3rem;transition:transform .2s}
+details.acc[open]>summary .chev{transform:rotate(90deg)}
+.acc-body{border-top:1px solid var(--line);padding:6px 16px 14px}
+.acc-body>.intro,.acc-body>.sub{color:var(--muted);font-size:.9rem;margin:8px 0}
 .list-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--card-shadow);
   margin:12px 0;padding:6px 18px 14px}
 .list-card>h3{font-size:1.1rem;font-weight:800;color:var(--green);padding:12px 0 0}
@@ -313,6 +332,7 @@ details.list-card .inner{padding:0 18px 14px;border-top:1px solid var(--line)}
 html.view-pc #undated{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start}
 html.view-pc #undated>div.list-card,html.view-pc #undated>.empty{grid-column:1/-1}
 html.view-pc #undated details.list-card{margin:6px 0}
+html.view-pc #undated details.list-card[open]{grid-column:1/-1}
 .empty{background:var(--soft);border:1px dashed var(--line);border-radius:var(--r-card);padding:16px;text-align:center;color:var(--muted);margin:12px 0}
 .info-panel .intro{color:var(--muted);font-size:.97rem;max-width:900px}
 .row-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
@@ -474,7 +494,7 @@ html.view-tel .hero-lead{font-size:.97rem}
 html.view-tel .cta-row .btn{flex:1 1 0;padding:10px 12px}
 html.view-tel .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
 html.view-tel .stat-num{font-size:1.75rem}
-html.view-tel .quick,html.view-tel .notice-grid,html.view-tel .sections{grid-template-columns:1fr}
+html.view-tel .quick,html.view-tel .notice-grid{grid-template-columns:1fr}
 html.view-tel .quick{gap:10px}
 html.view-tel .quick-card{flex-direction:row;align-items:center;gap:12px;padding:14px}
 html.view-tel .quick-card .num{margin:0}
@@ -484,51 +504,38 @@ html.view-tel .quick-card::after{content:"›";margin-left:auto;font-size:1.5rem
 html.view-tel .view-row{justify-content:center}
 html.view-tel .btn{min-height:50px}
 
-/* Calendrier téléphone : filtres empilés puis liste par jour */
-html.view-tel .filters{flex-direction:column;align-items:stretch}
-html.view-tel .select-box{width:100%}
-html.view-tel .select-box select,html.view-tel .select-box input{flex:1 1 auto;min-width:0;width:auto;min-height:46px;font-size:1rem}
-html.view-tel .month-seg{display:grid;grid-template-columns:1fr 1fr}
+/* Calendrier téléphone : filtres empilés puis liste chronologique */
+html.view-tel .search-row{grid-template-columns:1fr}
+html.view-tel .f{border-right:0;border-bottom:1px solid var(--line)}
+html.view-tel .f:last-child{border-bottom:0}
+html.view-tel .f select,html.view-tel .f input{min-height:46px;font-size:1rem}
 html.view-tel .month-seg button{min-height:46px}
-html.view-tel .legend{margin-left:0;justify-content:center;gap:6px 12px;font-size:.78rem}
+html.view-tel .reset{width:100%;min-height:46px}
+html.view-tel .result .more-info{width:100%;text-align:left;margin:0}
+html.view-tel .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 html.view-tel .cal-layout{display:block;margin-top:14px}
 html.view-tel .grid,html.view-tel .detail{display:none}
 html.view-tel .month{border-radius:16px}
-html.view-tel .month-top{padding:10px 12px}
+html.view-tel .month-top{padding:10px 12px;border-bottom:0}
 html.view-tel .arrows button{width:44px;height:44px}
 html.view-tel .agenda{display:flex;flex-direction:column;gap:16px;margin-top:14px}
-html.view-tel .day-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+html.view-tel .day-h{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2;background:#fff;border-radius:12px;padding:6px}
 html.view-tel .day-h .date-tile{width:48px;flex:none}
 html.view-tel .day-h>b{font-family:Cairo,Inter,sans-serif;color:var(--navy);font-size:1.05rem}
-html.view-tel .ev{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--po);
-  border-radius:14px;box-shadow:var(--card-shadow);padding:11px 13px;margin-bottom:8px;cursor:pointer;color:inherit}
-html.view-tel .ev.edj{border-left-color:var(--edj)}
-html.view-tel .ev.soir{border-left-color:var(--soir)}
-html.view-tel .ev.sel{border-color:var(--navy);border-left-color:var(--navy);box-shadow:0 0 0 2px rgba(11,31,77,.18),var(--card-shadow)}
-html.view-tel .ev.edj.sel{border-left-color:var(--edj)}
-html.view-tel .ev.soir.sel{border-left-color:var(--soir)}
-html.view-tel .ev strong{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:1rem;line-height:1.3}
-html.view-tel .ev strong .chev{margin-left:auto;color:var(--green);font-size:1.3rem;transition:transform .2s;flex:none}
-html.view-tel .ev.sel strong .chev{transform:rotate(90deg)}
-html.view-tel .ev .sub{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
-html.view-tel .ev .row{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
-html.view-tel .pill{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--soft);color:var(--navy)}
-html.view-tel .pill.c{background:var(--amber-bg);color:var(--amber-ink)}
-html.view-tel .agenda .detail-inline{display:block;position:static;margin:-2px 0 12px;border-radius:14px}
-html.view-tel .agenda .detail-inline .actions .btn{min-height:50px}
+html.view-tel .day-h>span{margin-left:auto;font-size:.75rem;font-weight:800;color:var(--muted);white-space:nowrap}
+html.view-tel .agenda .evt{margin-top:8px;scroll-margin-top:70px}
 html.view-tel .agenda-empty{margin:0}
-html.view-tel .sections{margin-top:16px}
-html.view-tel .evt{padding:13px 12px 14px}
-html.view-tel .evt h4{font-size:1.15rem}
-html.view-tel .evt .actions .btn{flex:1 1 100%}
+html.view-tel .evt{padding:12px 12px 13px}
+html.view-tel .evt .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.view-tel .evt .actions .btn{min-height:46px;padding:8px}
+html.view-tel .acc-body{padding:4px 10px 12px}
+html.view-tel details.acc>summary{padding:12px;gap:10px}
 html.view-tel .block-head{padding-left:11px}
-html.view-tel .list-card{padding:4px 12px 12px}
+html.view-tel .list-card{padding:4px 10px 12px}
 html.view-tel details.list-card{padding:0}
 html.view-tel details.list-card>summary{padding:14px 12px;min-height:58px}
-html.view-tel details.list-card .inner{padding:0 10px 12px}
+html.view-tel details.list-card .inner{padding:0 8px 12px}
 html.view-tel .row-grid{grid-template-columns:1fr}
-html.view-tel .cal-info{font-size:.78rem;justify-content:flex-start;text-align:left}
-html.view-tel .cal-info .stats{justify-content:flex-start}
 
 /* Fiche téléphone */
 html.view-tel .carnet-head{padding:16px 14px}
@@ -556,20 +563,27 @@ html.view-tel p,html.view-tel li,html.view-tel dd{text-align:left;hyphens:none}
   html.view-pc main.shell{padding:16px 10px 20px}
   html.view-pc .topnav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   html.view-pc .topnav button{white-space:normal}
-  html.view-pc .filters{flex-direction:column;align-items:stretch}
-  html.view-pc .select-box select,html.view-pc .select-box input{flex:1 1 auto;min-width:0;width:auto}
-  html.view-pc .month-seg{display:grid;grid-template-columns:1fr 1fr}
+  html.view-pc .search-row{grid-template-columns:1fr}
+  html.view-pc .f{border-right:0;border-bottom:1px solid var(--line)}
+  html.view-pc .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.view-pc .cal-layout{grid-template-columns:1fr}
+  html.view-pc .detail{position:static;max-height:none}
   html.view-pc .dow{padding:6px 2px;font-size:.6rem;letter-spacing:0;text-align:center}
   html.view-pc .cell{padding:3px;min-height:70px}
   html.view-pc .chip{font-size:.62rem;padding:3px 3px 3px 4px}
   html.view-pc .chip small{display:none}
   html.view-pc .stats-grid{grid-template-columns:1fr 1fr}
-  html.view-pc .evt-type{white-space:normal}
+  html.view-pc .evt .actions{grid-template-columns:1fr}
 }
 
+@media (max-width:1100px){
+  html.view-pc .cal-layout{grid-template-columns:minmax(0,1fr)}
+  html.view-pc .detail{position:static;max-height:none}
+  html.view-pc .search-row{grid-template-columns:1fr 1fr}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .quick-card,details.list-card>summary .chev,.ev strong .chev{transition:none}
+  .quick-card,details.list-card>summary .chev,.acc .chev{transition:none}
   .quick-card:hover{transform:none}
 }
 
@@ -703,37 +717,30 @@ html.view-tel p,html.view-tel li,html.view-tel dd{text-align:left;hyphens:none}
     <div class="page-head">
       <p class="eyebrow">Calendrier des visites</p>
       <h2>Trouvez une date près de chez vous</h2>
-      <p class="sub">Choisissez la région et le mois, puis touchez un établissement pour voir sa fiche : date, heures, lieu et inscription.</p>
+      <p class="sub">Choisissez la région et le mois, puis ouvrez un établissement pour voir sa fiche.</p>
     </div>
     <div id="calBlock">
-      <div class="filters">
-        <div class="select-box">
-          <label for="regionSel">Région</label>
-          <select id="regionSel"><option value="">Toutes les régions</option></select>
+      <div class="search">
+        <div class="search-row">
+          <div class="f"><label class="flab" for="regionSel"><i aria-hidden="true">1</i>Région</label>
+            <select id="regionSel"><option value="">Toutes les régions</option></select></div>
+          <div class="f"><span class="flab"><i aria-hidden="true">2</i>Mois</span>
+            <div class="month-seg" role="group" aria-label="Mois">
+              <button type="button" data-month="1" aria-pressed="true">Janvier <small id="cJan"></small></button>
+              <button type="button" data-month="2" aria-pressed="false">Février <small id="cFev"></small></button>
+            </div>
+            <select id="monthSel" hidden aria-hidden="true" tabindex="-1">
+              <option value="1" selected>Janvier 2027</option>
+              <option value="2">Février 2027</option>
+            </select></div>
+          <div class="f"><label class="flab" for="searchInput"><i aria-hidden="true">3</i>Rechercher (facultatif)</label>
+            <input id="searchInput" type="search" placeholder="Établissement ou ville" autocomplete="off" enterkeyhint="search"></div>
+          <div class="f"><button type="button" class="reset" id="btnReset">↺ Réinitialiser les filtres</button></div>
         </div>
-        <div class="month-seg" role="group" aria-label="Mois">
-          <button type="button" data-month="1" aria-pressed="true">Janvier <small id="cJan"></small></button>
-          <button type="button" data-month="2" aria-pressed="false">Février <small id="cFev"></small></button>
-        </div>
-        <select id="monthSel" hidden aria-hidden="true" tabindex="-1">
-          <option value="1" selected>Janvier 2027</option>
-          <option value="2">Février 2027</option>
-        </select>
-        <div class="select-box">
-          <label for="searchInput">Rechercher</label>
-          <input id="searchInput" type="search" placeholder="Établissement ou ville" autocomplete="off" enterkeyhint="search">
-        </div>
-        <ul class="legend" aria-label="Légende du calendrier">
-          <li><i class="dot po" aria-hidden="true"></i>Portes ouvertes</li>
-          <li><i class="dot edj" aria-hidden="true"></i>Élève d'un jour</li>
-          <li><i class="dot soir" aria-hidden="true"></i>Soirée d'information</li>
-          <li><i class="q-mark" aria-hidden="true">?</i>Date à confirmer</li>
-        </ul>
+        <div class="result" id="resultLine" aria-live="polite"></div>
       </div>
-      <div class="cal-info">
-        <div class="stats" id="calStats" aria-label="Événements correspondant à vos choix (janvier, février et sans date)"></div>
-        <p class="help">Les dates à confirmer sont mises à jour au fur et à mesure. Vérifiez toujours auprès de l'établissement avant de vous déplacer.</p>
-      </div>
+      <div class="kpis" id="calStats" aria-label="Événements correspondant à votre région et à votre recherche (janvier, février et sans date)"></div>
+      <p class="help">Les dates à confirmer sont mises à jour au fur et à mesure. Vérifiez toujours auprès de l'établissement avant de vous déplacer.</p>
       <p class="search-note" id="searchNote" hidden></p>
 
       <div class="cal-layout" id="calendrier">
@@ -742,35 +749,32 @@ html.view-tel p,html.view-tel li,html.view-tel dd{text-align:left;hyphens:none}
       </div>
       <div class="agenda" id="agenda"></div>
 
-      <div class="sections" aria-label="Les autres listes">
-        <button type="button" class="sec" data-jump="sans-date"><span><b>Sans date publiée</b><span>Activités confirmées, date à venir</span></span><span class="n" id="nUnd"></span></button>
-        <button type="button" class="sec" data-jump="sans-evenement"><span><b>Sans événement publié</b><span>Établissements à surveiller</span></span><span class="n" id="nNo"></span></button>
-        <button type="button" class="sec" data-jump="particuliers"><span><b>Établissements particuliers</b><span>Secondaire, DEP, cas à part</span></span><span class="n" id="nSpec"></span></button>
-      </div>
-
-      <section class="block" id="plages"></section>
-      <section class="block" id="sans-date">
-        <div class="block-head">
-          <h2>Sans date publiée pour le moment</h2>
-          <p class="sub" id="undatedSub">Ces activités existent, mais leur date d'hiver 2027 n'est pas encore publiée. Les dates confirmées seront ajoutées au fur et à mesure. Surveillez le site officiel dès janvier : les inscriptions partent vite.</p>
-        </div>
-        <div id="undated"></div>
-      </section>
+      <section class="block listes" id="plages"></section>
     </div>
-    <section class="block info-panel" id="sans-evenement">
-      <div class="block-head">
-        <h2>Établissements sans événement publié</h2>
-      </div>
-      <p class="intro">Si vous ne trouvez pas un établissement dans le calendrier, vérifiez d'abord cette liste avant de conclure qu'il ne tient rien cet hiver. Aucune porte ouverte ni journée « élève d'un jour » datée pour l'hiver 2027 n'a encore été publiée sur leur site officiel. Les dates confirmées seront ajoutées au fur et à mesure.</p>
-      <div id="noevent" class="row-grid"></div>
-    </section>
-    <section class="block info-panel" id="particuliers">
-      <div class="block-head">
-        <h2>Établissements particuliers</h2>
-      </div>
-      <p class="intro">Ils sont listés ici, à part du calendrier collégial, pour que vous ne les cherchiez pas en vain dans les cases du calendrier. Établissements sans DEC québécois ou plateforme à distance : ils ne font pas partie du calendrier collégial.</p>
-      <div id="special" class="row-grid"></div>
-    </section>
+
+    <div class="listes">
+      <details class="acc" id="sans-date">
+        <summary><span class="ico gold" aria-hidden="true">?</span><span class="txt"><h2>Sans date publiée</h2><span>Activités confirmées, date d'hiver 2027 pas encore publiée</span></span><span class="cnt" id="nUnd"></span><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="acc-body">
+          <p class="sub" id="undatedSub"></p>
+          <div id="undated"></div>
+        </div>
+      </details>
+      <details class="acc" id="sans-evenement">
+        <summary><span class="ico" aria-hidden="true">!</span><span class="txt"><h2>Sans événement publié</h2><span>Établissements à surveiller</span></span><span class="cnt" id="nNo"></span><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="acc-body">
+          <p class="intro">Si vous ne trouvez pas un établissement dans le calendrier, vérifiez d'abord cette liste avant de conclure qu'il ne tient rien cet hiver. Aucune porte ouverte ni journée « élève d'un jour » datée pour l'hiver 2027 n'a encore été publiée sur leur site officiel. Les dates confirmées seront ajoutées au fur et à mesure.</p>
+          <div id="noevent" class="row-grid"></div>
+        </div>
+      </details>
+      <details class="acc" id="particuliers">
+        <summary><span class="ico green" aria-hidden="true">i</span><span class="txt"><h2>Établissements particuliers</h2><span>Secondaire, DEP, cas à part</span></span><span class="cnt" id="nSpec"></span><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="acc-body">
+          <p class="intro">Ils sont listés ici, à part du calendrier collégial, pour que vous ne les cherchiez pas en vain dans les cases du calendrier. Établissements sans DEC québécois ou plateforme à distance : ils ne font pas partie du calendrier collégial.</p>
+          <div id="special" class="row-grid"></div>
+        </div>
+      </details>
+    </div>
   </section>
 
   <!-- ===================== PRÉPARER MA VISITE ===================== -->
@@ -1030,7 +1034,7 @@ var TYPE_CLS = {"Portes ouvertes":"po","Élève d'un jour":"edj","Soirée d'info
 var TYPE_LETTER = {"Portes ouvertes":"P","Élève d'un jour":"É","Soirée d'information":"S"};
 var MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 var JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-var state = {region:"", month:1, selectedDay:null, selectedIdx:null, q:"", open:{}};
+var state = {region:"", month:1, selectedDay:null, selectedIdx:null, q:""};
 DATA.evenements.forEach(function(e,i){e._i=i;});
 
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -1112,55 +1116,61 @@ function pastilleHTML(type){
     (TYPE_LETTER[type]||"P")+"</span>";
 }
 function isAConfirmer(e){return e.statut!=="verifie";}
-function confBadgeHTML(){
-  return '<span class="conf-badge" aria-hidden="true">?</span>';
+/* Lieu complet : campus, ville, région, sans répétition. */
+function whereTxt(e){
+  var l=lieu(e);
+  var parts=[l,e.ville&&l.indexOf(e.ville)<0&&e.ville!==e.region?e.ville:"",e.region].filter(Boolean);
+  return parts.filter(function(x,i){return parts.indexOf(x)===i;}).join(" · ");
 }
-function actionsHTML(e){
-  var h='<button type="button" class="btn btn-details" data-more="'+e._i+
-    '" aria-expanded="false" aria-controls="more-'+e._i+'">Voir les détails</button>';
-  if(e.lienInsc)h+='<a class="btn btn-inscrire" href="'+esc(e.lienInsc)+'" target="_blank" rel="noopener">S\'inscrire</a>';
-  else if(e.lien)h+='<a class="btn btn-officiel" href="'+esc(e.lien)+'" target="_blank" rel="noopener">Site officiel</a>';
-  h+='<button type="button" class="btn btn-preparer" data-prep="'+e._i+'">Préparer cette visite</button>';
-  return '<div class="actions">'+h+"</div>";
+function whenTxt(e){
+  if(isRange(e))return e.periode||("Du "+fmtDate(e.debut)+" au "+fmtDate(e.fin));
+  return e.periode||"";
+}
+function inscShort(e){
+  return inscSentence(e).replace(/^Inscription( facultative)? ?:? ?/,function(m,f){return f?"Facultative":"";})
+    .replace(/^./,function(c){return c.toUpperCase();});
 }
 function moreHTML(e){
   var h='<div class="more-box" id="more-'+e._i+'" hidden>';
   if(e.nom)h+="<p><strong>Activité :</strong> "+esc(e.nom)+"</p>";
-  if(e.periode)h+="<p><strong>Période :</strong> "+esc(e.periode)+"</p>";
+  if(e.periode&&isSingle(e))h+="<p><strong>Période :</strong> "+esc(e.periode)+"</p>";
   if(e.pourQui)h+="<p><strong>Pour qui :</strong> "+esc(e.pourQui)+"</p>";
   if(e.mode)h+="<p><strong>Formule :</strong> "+esc(e.mode)+"</p>";
-  h+="<p>"+esc(inscSentence(e))+"</p>";
-  if(e.notes)h+="<p>"+esc(e.notes)+"</p>";
+  if(e.notes)h+="<p><strong>Notes :</strong> "+esc(e.notes)+"</p>";
   if(isAConfirmer(e))h+="<p><strong>Date à confirmer :</strong> "+
     esc(e.raison||"à revérifier sur le site officiel avant de vous déplacer.")+"</p>";
-  if(e.lien&&e.lienInsc)h+='<p><a href="'+esc(e.lien)+'" target="_blank" rel="noopener">Site officiel de l\'établissement</a></p>';
-  h+="</div>";
-  return h;
+  return h+"</div>";
 }
-/* Une fiche simple : nom, type en toutes lettres, heures, inscription en phrase simple. */
-function evtHTML(e,whenLine){
-  var h='<article class="evt '+typeCls(e)+'">';
-  h+='<p class="evt-type">'+pastilleHTML(e.type)+esc(e.type)+"</p>";
-  h+="<h4>"+esc(e.etab)+"</h4>";
-  if(e.nom&&e.nom.indexOf("(DEP)")>=0)
-    h+='<p class="dep-tag">Formation professionnelle (DEP)</p>';
-  var l=lieu(e);
-  if(l)h+='<p class="line"><span class="lab">Lieu :</span> '+esc(l)+"</p>";
-  if(whenLine)h+='<p class="line"><span class="lab">Quand :</span> '+esc(whenLine)+"</p>";
-  if(e.mode&&e.mode!=="En présentiel")h+='<p class="line"><span class="lab">Formule :</span> '+esc(e.mode)+"</p>";
-  h+='<p class="line"><span class="lab">Heures :</span> '+
-     esc(e.heures||"à confirmer sur le site officiel")+"</p>";
-  h+='<p class="line">'+esc(inscSentence(e))+"</p>";
-  if(isAConfirmer(e))
-    h+='<p class="conf-note">'+confBadgeHTML()+"Date à confirmer — vérifiez sur le site officiel</p>";
-  if(e.statut!=="verifie")h+='<p class="small">À confirmer sur le site officiel avant de vous déplacer.</p>';
+/* Carte d'événement, la même partout. opt : date (afficher la date), court (boutons courts), hl (mise en évidence). */
+function evtHTML(e,opt){
+  opt=opt||{};
+  var h='<article class="evt '+typeCls(e)+(opt.hl?" hl":"")+'" data-id="'+e._i+'">';
+  h+='<div class="evt-top"><span class="evt-type">'+pastilleHTML(e.type)+esc(e.type)+"</span>";
+  if(opt.date&&isSingle(e))h+='<span class="badge">'+esc(cap(fmtLong(e.debut)))+"</span>";
+  if(isAConfirmer(e))h+='<span class="badge conf">? Date à confirmer</span>';
+  if(e.nom&&e.nom.indexOf("(DEP)")>=0)h+='<span class="badge dep">Formation professionnelle (DEP)</span>';
+  h+="</div><h4>"+esc(e.etab)+"</h4>";
+  h+='<dl class="facts">';
+  if(!isSingle(e)&&whenTxt(e))h+="<dt>Quand</dt><dd>"+esc(whenTxt(e))+"</dd>";
+  h+="<dt>Heures</dt><dd>"+esc(e.heures||"À confirmer sur le site officiel")+"</dd>";
+  h+="<dt>Lieu</dt><dd>"+esc(whereTxt(e))+"</dd>";
+  if(e.mode&&e.mode!=="En présentiel")h+="<dt>Formule</dt><dd>"+esc(e.mode)+"</dd>";
+  h+="<dt>Inscription</dt><dd>"+esc(inscShort(e))+"</dd></dl>";
   if(e.type==="Élève d'un jour")
     h+='<p class="domicile-note">Instruit à domicile ? Vérifiez auprès de l\'établissement '+
        "si l'inscription individuelle est possible.</p>";
-  h+=actionsHTML(e);
-  h+=moreHTML(e);
-  h+="</article>";
-  return h;
+  var labD=opt.court?"▾ Détails":"▾ Voir les détails", labH=opt.court?"▴ Masquer":"▴ Masquer les détails";
+  h+='<div class="actions"><button type="button" class="btn btn-preparer" data-prep="'+e._i+'">✎ '+
+     (opt.court?"Préparer":"Préparer cette visite")+"</button>"+
+     '<button type="button" class="btn btn-details" data-more="'+e._i+'" data-label="'+labD+'" data-hide="'+labH+
+     '" aria-expanded="false" aria-controls="more-'+e._i+'">'+labD+"</button></div>";
+  if(e.lienInsc||e.lien){
+    h+='<div class="evt-links">';
+    if(e.lienInsc)h+='<a href="'+esc(e.lienInsc)+'" target="_blank" rel="noopener">S\'inscrire ↗</a>';
+    if(e.lien)h+='<a href="'+esc(e.lien)+'" target="_blank" rel="noopener">Site officiel ↗</a>';
+    h+="</div>";
+  }
+  return h+moreHTML(e)+"</article>";
 }
 function sortEvts(list){
   return list.slice().sort(function(a,b){
@@ -1191,14 +1201,14 @@ function renderRanges(){
     h+='<div class="list-card"><h3>'+esc(state.region)+"</h3>";
     ranges.slice().sort(function(a,b){return a.debut.localeCompare(b.debut);})
       .forEach(function(e){
-        h+=evtHTML(e,e.periode||("Du "+fmtDate(e.debut)+" au "+fmtDate(e.fin)));
+        h+=evtHTML(e);
       });
     h+="</div>";
   }else{
     groupByRegion(ranges).forEach(function(g){
       h+='<div class="list-card"><h3>'+esc(g.region)+"</h3>";
       g.list.forEach(function(e){
-        h+=evtHTML(e,e.periode||("Du "+fmtDate(e.debut)+" au "+fmtDate(e.fin)));
+        h+=evtHTML(e);
       });
       h+="</div>";
     });
@@ -1210,7 +1220,7 @@ function renderRanges(){
 function renderUndated(){
   var undated=DATA.evenements.filter(function(e){return !e.debut&&!isSpecial(e)&&matches(e);});
   document.getElementById("undatedSub").textContent=
-    "Ces activités existent"+(state.region?" en "+state.region:"")+
+    "Ces activités existent"+(state.region?" (région : "+state.region+")":"")+
     ", mais leur date d'hiver 2027 n'est pas encore publiée. Les dates confirmées seront ajoutées au fur et à mesure. "+
     "Surveillez le site officiel dès janvier : les inscriptions partent vite.";
   var host=document.getElementById("undated");
@@ -1222,14 +1232,14 @@ function renderUndated(){
   var h="";
   if(state.region){
     h+='<div class="list-card"><h3>'+esc(state.region)+"</h3>";
-    groupByRegion(undated)[0].list.forEach(function(e){h+=evtHTML(e,e.periode||null);});
+    groupByRegion(undated)[0].list.forEach(function(e){h+=evtHTML(e);});
     h+="</div>";
   }else{
     groupByRegion(undated).forEach(function(g){
       h+='<details class="list-card"><summary>'+esc(g.region)+
          ' <span class="n">'+g.list.length+'</span><span class="chev" aria-hidden="true">›</span></summary>';
       h+='<div class="inner">';
-      g.list.forEach(function(e){h+=evtHTML(e,e.periode||null);});
+      g.list.forEach(function(e){h+=evtHTML(e);});
       h+="</div></details>";
     });
   }
@@ -1286,28 +1296,36 @@ function renderHomeStats(){
   set("stTotal",c.total);set("stPO",c["Portes ouvertes"]);
   set("stEDJ",c["Élève d'un jour"]);set("stSOIR",c["Soirée d'information"]);
 }
-/* Chiffres du calendrier : suivent la région et la recherche choisies. */
+/* Les quatre indicateurs suivent la région et la recherche choisies. */
 function renderStats(){
-  var host=document.getElementById("calStats");
-  if(!host)return;
-  var c=countTypes(DATA.evenements.filter(matches));
-  var h='<span class="stat all"><strong>'+c.total+"</strong> "+(c.total>1?"événements":"événement")+
-    " au total pour ce choix :</span>";
-  TYPES.forEach(function(t){
-    var lab={"Portes ouvertes":"portes ouvertes","Élève d'un jour":"élève d'un jour",
-      "Soirée d'information":"soirées d'information"}[t];
-    h+='<span class="stat"><i class="dot '+TYPE_CLS[t]+'" aria-hidden="true"></i><strong>'+c[t]+"</strong> "+esc(lab)+"</span>";
-  });
-  host.innerHTML=h;
+  var list=DATA.evenements.filter(matches), c=countTypes(list);
+  var card=function(cls,ic,n,lab){
+    return '<div class="kpi '+cls+'"><span class="ic" aria-hidden="true">'+ic+"</span><b>"+n+'</b><span class="kl">'+esc(lab)+
+      '</span><div class="bar" aria-hidden="true"><i style="width:'+(c.total?Math.round(100*n/c.total):0)+'%"></i></div></div>';
+  };
+  document.getElementById("calStats").innerHTML=
+    card("all","Σ",c.total,c.total>1?"événements au total":"événement au total")+
+    card("po","P",c["Portes ouvertes"],"portes ouvertes")+
+    card("edj","É",c["Élève d'un jour"],"élève d'un jour")+
+    card("soir","S",c["Soirée d'information"],"soirées d'information");
   var note=document.getElementById("searchNote");
-  if(note){
-    if(state.q){note.hidden=false;note.textContent="Recherche « "+state.q+" » : "+
-      (c.total?plural(c.total,"événement trouvé","événements trouvés")+" (tous les mois et sans date).":
-       "aucun événement trouvé. Vérifiez l'orthographe ou les listes plus bas.");}
-    else{note.hidden=true;note.textContent="";}
-  }
+  if(state.q&&!c.total){note.hidden=false;note.textContent="Recherche « "+state.q+" » : aucun événement trouvé. Vérifiez l'orthographe ou les listes plus bas.";}
+  else{note.hidden=true;note.textContent="";}
 }
-
+/* Ligne de résultat : nombre d'événements datés du mois et choix en cours. */
+function renderResult(){
+  var n=monthEvents(state.month).length;
+  var und=DATA.evenements.filter(function(e){return !e.debut&&!isSpecial(e)&&matches(e);}).length;
+  var rng=state.month===2?DATA.evenements.filter(function(e){return isRange(e)&&matches(e);}).length:0;
+  var h='<span class="rn">'+n+'</span><span class="rt">'+(n>1?"événements datés":"événement daté")+" en "+MOIS[state.month-1]+" pour</span>";
+  h+=state.region?'<button type="button" class="tag" data-clear="region" aria-label="Retirer la région '+esc(state.region)+'">'+esc(state.region)+" <b>✕</b></button>"
+    :'<span class="tag">Toutes les régions</span>';
+  h+='<span class="tag light">'+esc(cap(MOIS[state.month-1]))+" 2027</span>";
+  if(state.q)h+='<button type="button" class="tag" data-clear="q" aria-label="Retirer la recherche">« '+esc(state.q)+" » <b>✕</b></button>";
+  if(rng)h+='<button type="button" class="more-info" data-jump="plages">+ '+rng+" sur plusieurs jours (voir plus bas)</button>";
+  if(und)h+='<button type="button" class="more-info" data-jump="sans-date">+ '+und+" sans date publiée (voir plus bas)</button>";
+  document.getElementById("resultLine").innerHTML=h;
+}
 /* =====================================================================
    CALENDRIER — grille du mois (ordinateur) et liste par jour (téléphone)
    ===================================================================== */
@@ -1338,11 +1356,11 @@ function sortDay(list){
     return (state.region?0:regionIdx(a.region)-regionIdx(b.region))||
       TYPES.indexOf(a.type)-TYPES.indexOf(b.type)||a.etab.localeCompare(b.etab,"fr");});
 }
-function monthTopHTML(month,n){
+function monthTopHTML(month,n,conf){
   var monthName=MOIS[month-1]+" 2027";
   return '<div class="month-top"><div><h2>'+esc(monthName)+'</h2><span class="count">'+
     plural(n,"événement","événements")+" · "+esc(state.region||"toutes les régions")+
-    (state.q?" · recherche « "+esc(state.q)+" »":"")+"</span></div>"+
+    (conf?" · pointillés = date à confirmer":"")+"</span></div>"+
     '<div class="arrows"><button type="button" data-nav="-1"'+(month<=1?" disabled":"")+
     ' aria-label="Mois précédent">‹</button><button type="button" data-nav="1"'+(month>=2?" disabled":"")+
     ' aria-label="Mois suivant">›</button></div></div>';
@@ -1354,7 +1372,7 @@ function renderCalendar(){
   var firstDow=new Date(Date.UTC(year,month-1,1)).getUTCDay();
   var byDay={};
   evts.forEach(function(e){(byDay[e.debut]=byDay[e.debut]||[]).push(e);});
-  var h=monthTopHTML(month,evts.length);
+  var h=monthTopHTML(month,evts.length,evts.some(isAConfirmer));
   /* --- Grille (ordinateur) --- */
   h+='<div class="grid" role="grid" aria-label="Calendrier de '+esc(MOIS[month-1])+' 2027">';
   JOURS.forEach(function(j){h+='<div class="dow" role="columnheader" aria-label="'+j+'">'+j.slice(0,3)+"</div>";});
@@ -1365,16 +1383,17 @@ function renderCalendar(){
     var list=sortDay(byDay[iso]||[]);
     h+='<div class="cell'+((dow===0||dow===6)?" we":"")+(list.length?" has":" noev")+
        (state.selectedDay===iso?" sel-day":"")+'" role="gridcell" aria-label="'+esc(cap(fmtLong(iso)))+
-       (list.length?", "+plural(list.length,"événement","événements"):"")+'"><span class="n" aria-hidden="true">'+d+"</span>";
+       (list.length?", "+plural(list.length,"événement","événements"):"")+'">';
     /* Une région choisie : tous les noms. Toutes les régions : 3 noms puis « + autres ». */
-    var limit=(state.region||state.open[iso])?list.length:MAX_IN_CELL;
+    var limit=state.region?list.length:MAX_IN_CELL;
     if(list.length===MAX_IN_CELL+1)limit=list.length; /* pas de « + 1 autre » : on l'affiche */
+    if(list.length)h+='<button type="button" class="n" data-day="'+iso+'" aria-label="Tout voir le '+esc(fmtLong(iso))+'">'+d+
+      (list.length>1?"<em>"+list.length+"</em>":"")+"</button>";
+    else h+='<span class="n" aria-hidden="true">'+d+"</span>";
     list.slice(0,limit).forEach(function(e){h+=chipHTML(e);});
     if(list.length>limit)
-      h+='<button type="button" class="more-btn" data-open="'+iso+'" aria-label="Voir les '+(list.length-limit)+
-         " autres événements du "+esc(fmtLong(iso))+'">+ '+(list.length-limit)+" autres</button>";
-    else if(state.open[iso]&&!state.region&&list.length>MAX_IN_CELL+1)
-      h+='<button type="button" class="more-btn" data-close="'+iso+'">Réduire</button>';
+      h+='<button type="button" class="more-btn" data-day="'+iso+'" aria-label="Voir les '+list.length+
+         " événements du "+esc(fmtLong(iso))+'">+ '+(list.length-limit)+" autres · tout voir</button>";
     h+="</div>";
   }
   var tail=(7-((firstDow+days)%7))%7;
@@ -1388,26 +1407,21 @@ function renderCalendar(){
   document.getElementById("calendars").innerHTML=h;
   renderAgenda(byDay);
 }
-/* --- Liste par jour (téléphone) : la fiche s'ouvre sous la carte touchée --- */
+/* --- Liste chronologique (téléphone) : toutes les cartes, jour par jour --- */
+function dateTileHTML(iso){
+  var p=iso.split("-");
+  return '<div class="date-tile" aria-hidden="true"><b>'+parseInt(p[2],10)+"</b><small>"+MOIS[parseInt(p[1],10)-1].slice(0,4)+"</small></div>";
+}
+function dayTitle(iso){return cap(fmtLong(iso)).replace(" 2027","");}
 function renderAgenda(byDay){
   var host=document.getElementById("agenda");
+  if(!isTel()){host.innerHTML="";return;}
   var keys=Object.keys(byDay).sort();
   var h="";
   keys.forEach(function(k){
-    var p=k.split("-");
-    h+='<div class="agenda-day"><div class="day-h"><div class="date-tile" aria-hidden="true"><b>'+parseInt(p[2],10)+
-       "</b><small>"+MOIS[parseInt(p[1],10)-1].slice(0,4).replace("févr","févr")+"</small></div><b>"+
-       esc(cap(fmtLong(k)).replace(" 2027",""))+"</b></div>";
-    sortDay(byDay[k]).forEach(function(e){
-      var sel=state.selectedIdx===e._i;
-      h+='<button type="button" class="ev '+(TYPE_CLS[e.type]||"po")+(sel?" sel":"")+'" data-evt="'+e._i+
-         '" aria-expanded="'+(sel?"true":"false")+'" aria-label="'+esc(chipLabel(e))+'">'+
-         "<strong>"+esc(chipName(e))+'<span class="chev" aria-hidden="true">›</span></strong>'+
-         '<span class="sub">'+esc(e.type)+" · "+esc(lieu(e)||e.ville||e.region)+(state.region?"":" · "+esc(e.region))+"</span>"+
-         '<span class="row"><span class="pill">'+esc(e.heures||"Heures à confirmer")+"</span>"+
-         (isAConfirmer(e)?'<span class="pill c">Date à confirmer</span>':"")+"</span></button>";
-      if(sel&&isTel())h+='<div class="detail detail-inline" id="detailInline">'+detailHTML(e)+"</div>";
-    });
+    h+='<div class="agenda-day"><div class="day-h">'+dateTileHTML(k)+"<b>"+esc(dayTitle(k))+"</b><span>"+
+       plural(byDay[k].length,"événement","événements")+"</span></div>";
+    sortDay(byDay[k]).forEach(function(e){h+=evtHTML(e,{court:true,hl:state.selectedIdx===e._i});});
     h+="</div>";
   });
   if(!keys.length)h='<p class="cal-empty agenda-empty">Aucun événement daté'+(state.region?" pour "+esc(state.region):"")+
@@ -1416,51 +1430,24 @@ function renderAgenda(byDay){
   host.innerHTML=h;
 }
 
-/* ---- La fiche de l'établissement choisi ---- */
-function detailHTML(e){
-  var where=[lieu(e),e.ville&&lieu(e).indexOf(e.ville)<0?e.ville:"",e.region].filter(Boolean);
-  where=where.filter(function(x,i){return where.indexOf(x)===i;});
-  var h='<div class="detail-band"><div class="when">'+esc(cap(fmtLong(e.debut)))+"</div>"+
-    "<h3>"+esc(e.etab)+"</h3>"+
-    (where.length?'<div class="where">'+esc(where.join(" · "))+"</div>":"")+
-    '<div class="badges"><span class="badge type">'+esc(e.type)+"</span>"+
-    (isAConfirmer(e)?'<span class="badge conf">Date à confirmer</span>':'<span class="badge ok">Vérifié sur le site officiel</span>')+
-    (e.nom&&e.nom.indexOf("(DEP)")>=0?'<span class="badge dep">Formation professionnelle (DEP)</span>':"")+
-    "</div></div>";
-  h+='<div class="detail-body"><dl class="facts">'+
-    "<dt>Heures</dt><dd>"+esc(e.heures||"À confirmer sur le site officiel")+"</dd>"+
-    (e.mode?"<dt>Formule</dt><dd>"+esc(e.mode)+"</dd>":"")+
-    "<dt>Inscription</dt><dd>"+esc(inscSentence(e).replace(/^Inscription( facultative)? ?:? ?/,function(m,f){return f?"Facultative":"";}).replace(/^./,function(c){return c.toUpperCase();}))+"</dd>"+
-    (e.pourQui?"<dt>Pour qui</dt><dd>"+esc(e.pourQui)+"</dd>":"")+
-    "</dl>";
-  if(isAConfirmer(e))h+='<p class="note conf"><strong>Date à confirmer :</strong> vérifiez sur le site officiel avant de vous déplacer.</p>';
-  if(e.type==="Élève d'un jour")h+='<p class="note home">Instruit à domicile ? Vérifiez auprès de l\'établissement si l\'inscription individuelle est possible.</p>';
-  h+='<div class="actions"><button type="button" class="btn btn-primary sm" data-prep="'+e._i+'">Préparer cette visite</button>';
-  if(e.lienInsc)h+='<a class="btn btn-inscrire sm" href="'+esc(e.lienInsc)+'" target="_blank" rel="noopener">S\'inscrire ↗</a>';
-  if(e.lien)h+='<a class="btn btn-green sm" href="'+esc(e.lien)+'" target="_blank" rel="noopener">Site officiel ↗</a>';
-  h+='<button type="button" class="btn btn-ghost sm" data-more="'+e._i+'" data-label="Voir tous les détails" aria-expanded="false" aria-controls="more-'+e._i+
-     '">Voir tous les détails</button></div>';
-  h+=moreHTML(e);
-  var same=sortDay(dayEvents(e.debut).filter(function(x){return x._i!==e._i;}));
-  if(same.length){
-    h+='<div class="also"><h4>Aussi ce jour-là</h4>';
-    same.forEach(function(x){h+=chipHTML(x);});
-    h+="</div>";
-  }
-  h+="</div>";
-  return h;
-}
+/* ---- Panneau du jour choisi (ordinateur) ---- */
 function renderDetail(){
   var host=document.getElementById("dayDetail");
-  var sel=state.selectedIdx==null?null:DATA.evenements[state.selectedIdx];
-  if(!sel||!matches(sel)){
-    host.innerHTML='<div class="detail-prompt"><h3>Choisissez un établissement</h3>'+
-      "<p>Touchez un nom dans le calendrier : ses heures, l'inscription et le lien officiel apparaîtront ici.</p></div>";
+  if(isTel()){host.innerHTML="";return;}
+  var iso=state.selectedDay;
+  var list=iso?sortDay(dayEvents(iso)):[];
+  if(!list.length){
+    host.innerHTML='<div class="detail-prompt"><h3>Choisissez une journée</h3>'+
+      "<p>Cliquez sur un nom ou une date du calendrier : toutes les activités de la journée apparaîtront ici.</p></div>";
     return;
   }
-  host.innerHTML=isTel()?"":detailHTML(sel);
+  var h='<div class="detail-band">'+dateTileHTML(iso)+"<div><h3>"+esc(dayTitle(iso))+"</h3><p>"+
+    plural(list.length,"événement","événements")+" · "+esc(state.region||"toutes les régions")+'</p></div></div><div class="day-body">';
+  list.forEach(function(e){h+=evtHTML(e,{hl:state.selectedIdx===e._i});});
+  host.innerHTML=h+"</div>";
+  var body=host.querySelector(".day-body"), cur=body.querySelector(".evt.hl");
+  if(cur)body.scrollTop=cur.offsetTop-12;
 }
-
 /* ---- Accueil : prochaines dates (à partir d'aujourd'hui) ---- */
 function todayISO(){
   var t=new Date();
@@ -1494,6 +1481,15 @@ function renderCounts(){
   set("nNo",DATA.sansEvenement.filter(function(e){return !e.special&&(!state.region||e.region===state.region)&&matchesQ(e);}).length);
   set("nSpec",document.querySelectorAll("#special .simple-row").length);
 }
+/* Pendant une recherche, on déplie les listes qui contiennent un résultat. */
+function openOnSearch(){
+  ["sans-date","sans-evenement","particuliers"].forEach(function(id,i){
+    var el=document.getElementById(id), n=+document.getElementById(["nUnd","nNo","nSpec"][i]).textContent;
+    if(state.q&&n){if(!el.open){el.open=true;el.setAttribute("data-auto","1");}
+      el.querySelectorAll("details.list-card").forEach(function(d){d.open=true;});}
+    else if(el.getAttribute("data-auto")){el.open=false;el.removeAttribute("data-auto");}
+  });
+}
 function syncMonthButtons(){
   document.querySelectorAll(".month-seg [data-month]").forEach(function(b){
     b.setAttribute("aria-pressed",String(parseInt(b.getAttribute("data-month"),10)===state.month));
@@ -1501,10 +1497,10 @@ function syncMonthButtons(){
 }
 function renderAll(){
   renderCalendar();renderDetail();renderRanges();renderUndated();renderMore();
-  renderStats();renderCounts();syncMonthButtons();
+  renderStats();renderResult();renderCounts();openOnSearch();syncMonthButtons();
 }
 window.renderAll=renderAll;
-function clearSelection(){state.selectedDay=null;state.selectedIdx=null;state.open={};}
+function clearSelection(){state.selectedDay=null;state.selectedIdx=null;}
 
 /* ---- Les choix : région, mois, recherche ---- */
 var regionSel=document.getElementById("regionSel");
@@ -1535,27 +1531,19 @@ if(searchInput)searchInput.addEventListener("input",function(){
   },200);
 });
 
-/* ---- Choisir un établissement ---- */
-function selectEvent(idx,scroll){
-  var e=DATA.evenements[idx];
-  if(!e)return;
-  if(isTel()&&state.selectedIdx===idx){ /* deuxième toucher : on referme la fiche */
-    state.selectedIdx=null;state.selectedDay=null;renderCalendar();renderDetail();return;
-  }
-  state.selectedIdx=idx;state.selectedDay=e.debut;
+/* ---- Choisir un établissement ou une journée ---- */
+function showDay(iso,idx,scroll){
+  state.selectedDay=iso;state.selectedIdx=idx;
   renderCalendar();renderDetail();
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(isTel()){
-    var card=document.querySelector('#agenda .ev[data-evt="'+idx+'"]');
-    if(card&&scroll!==false){
-      var r=card.getBoundingClientRect();
-      if(r.top<0||r.top>window.innerHeight*0.5)card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
-    }
-  }else if(scroll){
-    var det=document.getElementById("dayDetail");
-    var rr=det.getBoundingClientRect();
-    if(rr.top<0||rr.top>window.innerHeight-120)det.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
-  }
+  var el=isTel()?document.querySelector('#agenda .evt[data-id="'+idx+'"]'):document.getElementById("dayDetail");
+  if(!el||!scroll)return;
+  var r=el.getBoundingClientRect();
+  if(isTel()||r.top<0||r.top>window.innerHeight-120)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+function selectEvent(idx){
+  var e=DATA.evenements[idx];
+  if(e)showDay(e.debut,idx,true);
 }
 function goToMonthOf(e){
   var m=parseInt(e.debut.slice(5,7),10);
@@ -1571,15 +1559,21 @@ document.getElementById("calBlock").addEventListener("click",function(ev){
     if(btn&&!btn.disabled)btn.focus();
     return;
   }
-  var open=ev.target.closest("[data-open]");
-  if(open){state.open[open.getAttribute("data-open")]=true;renderCalendar();return;}
-  var close=ev.target.closest("[data-close]");
-  if(close){delete state.open[close.getAttribute("data-close")];renderCalendar();return;}
-  var line=ev.target.closest("[data-evt]");
-  if(line){
-    var inDetail=!!line.closest("#dayDetail,#detailInline");
-    selectEvent(parseInt(line.getAttribute("data-evt"),10),!inDetail);
+  var clr=ev.target.closest("[data-clear]");
+  if(clr){
+    if(clr.getAttribute("data-clear")==="region"){state.region="";regionSel.value="";}
+    else{state.q="";searchInput.value="";}
+    clearSelection();renderAll();return;
   }
+  if(ev.target.closest("#btnReset")){
+    clearTimeout(searchTimer);
+    state.region="";regionSel.value="";state.q="";searchInput.value="";state.month=1;monthSel.value="1";
+    clearSelection();renderAll();return;
+  }
+  var day=ev.target.closest("[data-day]");
+  if(day){showDay(day.getAttribute("data-day"),null,true);return;}
+  var line=ev.target.closest("[data-evt]");
+  if(line)selectEvent(parseInt(line.getAttribute("data-evt"),10));
 });
 /* ---- Accueil : une prochaine date ouvre sa fiche dans le calendrier ---- */
 document.getElementById("nextList").addEventListener("click",function(ev){
@@ -1589,7 +1583,7 @@ document.getElementById("nextList").addEventListener("click",function(ev){
   state.region="";regionSel.value="";state.q="";if(searchInput)searchInput.value="";
   clearSelection();goToMonthOf(e);renderAll();
   if(window.showPage)window.showPage("calendrier");
-  selectEvent(e._i,true);
+  selectEvent(e._i);
 });
 
 /* ---- Voir les détails, retour au calendrier, préparer cette visite ---- */
@@ -1607,11 +1601,10 @@ document.addEventListener("click",function(ev){
       var open=box.hidden;
       box.hidden=!open;
       more.setAttribute("aria-expanded",open?"true":"false");
-      more.textContent=open?"Masquer les détails":(more.getAttribute("data-label")||"Voir les détails");
+      more.textContent=more.getAttribute(open?"data-hide":"data-label");
     }
     return;
   }
-  if(ev.target.closest("[data-back]")){scrollToId("calendrier");return;}
   var prep=ev.target.closest("[data-prep]");
   if(prep)preparerVisite(parseInt(prep.getAttribute("data-prep"),10));
 });
@@ -1781,7 +1774,7 @@ renderAll();
     if(!j)return;
     ev.preventDefault();
     var el=document.getElementById(j.getAttribute("data-jump"));
-    if(el){var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(el){if(el.tagName==="DETAILS")el.open=true;var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}
   });
   window.addEventListener("hashchange",function(){window.showPage(fromHash());});
